@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Luxury Glass Menu</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+
+    :root{
+
+      --glass-bg:
+      rgba(255,255,255,0.22);
+
+      --glass-strong:
+      rgba(255,255,255,0.30);
+
+      --glass-border:
+      rgba(255,255,255,0.45);
+
+      --text-main:
+      #111111;
+
+      --text-muted:
+      #666666;
+
+      --gold:
+      #d8ab3c;
+
+      --transition:
+      all .55s cubic-bezier(.25,1,.5,1);
+
+    }
+
+    *{
+
+      margin:0;
+      padding:0;
+
+      box-sizing:border-box;
+
+      font-family:'Tajawal',sans-serif;
+
+      -webkit-tap-highlight-color:transparent;
+
+    }
+
+    body{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+
+      padding:40px 15px;
+
+      background:
+      linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #eef2f7 45%,
+      #ffffff 100%);
+
+      overflow-x:hidden;
+
+      position:relative;
+
+    }
+
+    /* خلفية ضوئية */
+    body::before,
+    body::after{
+
+      content:"";
+
+      position:fixed;
+
+      width:420px;
+      height:420px;
+
+      border-radius:50%;
+
+      filter:blur(80px);
+
+      z-index:-1;
+
+    }
+
+    body::before{
+
+      top:-120px;
+      right:-100px;
+
+      background:
+      rgba(216,171,60,0.18);
+
+    }
+
+    body::after{
+
+      bottom:-140px;
+      left:-120px;
+
+      background:
+      rgba(120,150,255,0.14);
+
+    }
+
+    /* الحاوية الرئيسية */
+    .menu-container{
+
+      width:100%;
+      max-width:520px;
+
+      position:relative;
+
+      padding:45px 25px;
+
+      border-radius:35px;
+
+      overflow:hidden;
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(255,255,255,0.34),
+      rgba(255,255,255,0.18));
+
+      border:
+      1px solid var(--glass-border);
+
+      backdrop-filter:
+      blur(30px)
+      saturate(220%);
+
+      -webkit-backdrop-filter:
+      blur(30px)
+      saturate(220%);
+
+      box-shadow:
+      0 20px 60px rgba(0,0,0,0.10),
+      inset 0 1px 1px rgba(255,255,255,0.7),
+      inset 0 -1px 1px rgba(255,255,255,0.15);
+
+    }
+
+    /* لمعان زجاجي */
+    .menu-container::before{
+
+      content:"";
+
+      position:absolute;
+
+      top:0;
+      left:-120%;
+
+      width:80%;
+      height:100%;
+
+      background:
+      linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.28),
+      transparent);
+
+      transform:skewX(-20deg);
+
+      animation:
+      shine 7s linear infinite;
+
+    }
+
+    @keyframes shine{
+
+      0%{
+        left:-120%;
+      }
+
+      100%{
+        left:140%;
+      }
+
+    }
+
+    /* Header */
+    .brand-header{
+
+      text-align:center;
+
+      margin-bottom:40px;
+
+    }
+
+    .brand-icon{
+
+      width:82px;
+      height:82px;
+
+      margin:auto auto 15px;
+
+      border-radius:50%;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:34px;
+
+      color:var(--gold);
+
+      background:
+      linear-gradient(
+      135deg,
+      rgba(255,255,255,0.55),
+      rgba(255,255,255,0.18));
+
+      border:
+      1px solid rgba(255,255,255,0.45);
+
+      backdrop-filter:
+      blur(18px);
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+
+      animation:
+      float 4s ease-in-out infinite;
+
+    }
+
+    @keyframes float{
+
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-8px);
+      }
+
+    }
+
+    .brand-name{
+
+      font-size:34px;
+      font-weight:800;
+
+      letter-spacing:.5px;
+
+      background:
+      linear-gradient(
+      to right,
+      #111111,
+      var(--gold));
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+      text-shadow:
+      0 2px 10px rgba(255,255,255,0.6);
+
+    }
+
+    .brand-subtitle{
+
+      margin-top:10px;
+
+      color:var(--text-muted);
+
+      font-size:14px;
+      font-weight:500;
+
+    }
+
+    /* الأقسام */
+    .menu-category{
+
+      margin-bottom:20px;
+
+      overflow:hidden;
+
+      border-radius:24px;
+
+      background:
+      rgba(255,255,255,0.16);
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      backdrop-filter:
+      blur(18px);
+
+      -webkit-backdrop-filter:
+      blur(18px);
+
+      box-shadow:
+      0 8px 25px rgba(0,0,0,0.05);
+
+      transition:var(--transition);
+
+    }
+
+    .menu-category.active{
+
+      background:
+      rgba(255,255,255,0.26);
+
+      border:
+      1px solid rgba(216,171,60,0.35);
+
+      transform:
+      translateY(-2px)
+      scale(1.01);
+
+      box-shadow:
+      0 18px 40px rgba(0,0,0,0.10),
+      0 0 18px rgba(216,171,60,0.12);
+
+    }
+
+    /* رأس القسم */
+    .category-trigger{
+
+      padding:18px 20px;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      cursor:pointer;
+
+      user-select:none;
+
+    }
+
+    .category-info{
+
+      display:flex;
+      align-items:center;
+
+      gap:16px;
+
+    }
+
+    .category-thumbnail{
+
+      width:58px;
+      height:58px;
+
+      object-fit:cover;
+
+      border-radius:50%;
+
+      border:
+      2px solid rgba(255,255,255,0.55);
+
+      box-shadow:
+      0 5px 15px rgba(0,0,0,0.08);
+
+      transition:var(--transition);
+
+    }
+
+    .menu-category.active .category-thumbnail{
+
+      transform:scale(1.06);
+
+      border-color:var(--gold);
+
+    }
+
+    .category-title{
+
+      color:var(--text-main);
+
+      font-size:19px;
+      font-weight:700;
+
+    }
+
+    /* السهم */
+    .arrow-icon{
+
+      width:36px;
+      height:36px;
+
+      border-radius:50%;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      background:
+      rgba(255,255,255,0.22);
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      backdrop-filter:
+      blur(10px);
+
+      color:var(--gold);
+
+      transition:var(--transition);
+
+    }
+
+    .menu-category.active .arrow-icon{
+
+      transform:rotate(180deg);
+
+      background:
+      linear-gradient(
+      135deg,
+      #e7bc4d,
+      #d49f1c);
+
+      color:#ffffff;
+
+      box-shadow:
+      0 8px 18px rgba(216,171,60,0.30);
+
+    }
+
+    /* المحتوى */
+    .category-content{
+
+      display:grid;
+
+      grid-template-rows:0fr;
+
+      transition:var(--transition);
+
+    }
+
+    .menu-category.active .category-content{
+
+      grid-template-rows:1fr;
+
+    }
+
+    .category-content-inner{
+
+      overflow:hidden;
+
+    }
+
+    .items-list{
+
+      list-style:none;
+
+      padding:
+      5px 15px 20px;
+
+    }
+
+    /* المنتجات */
+    .menu-item{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:16px 10px;
+
+      border-bottom:
+      1px solid rgba(255,255,255,0.18);
+
+      opacity:0;
+
+      transform:translateY(15px);
+
+      transition:var(--transition);
+
+    }
+
+    .menu-item:last-child{
+
+      border-bottom:none;
+
+    }
+
+    .menu-category.active .menu-item{
+
+      opacity:1;
+
+      transform:translateY(0);
+
+    }
+
+    .menu-category.active .menu-item:nth-child(1){
+
+      transition-delay:.05s;
+
+    }
+
+    .menu-category.active .menu-item:nth-child(2){
+
+      transition-delay:.10s;
+
+    }
+
+    .menu-category.active .menu-item:nth-child(3){
+
+      transition-delay:.15s;
+
+    }
+
+    .item-details{
+
+      display:flex;
+
+      flex-direction:column;
+
+      gap:4px;
+
+    }
+
+    .item-name{
+
+      color:var(--text-main);
+
+      font-size:17px;
+      font-weight:700;
+
+    }
+
+    .item-desc{
+
+      color:var(--text-muted);
+
+      font-size:13px;
+
+    }
+
+    .item-price-container{
+
+      display:flex;
+      align-items:center;
+
+      gap:6px;
+
+    }
+
+    .item-price{
+
+      color:var(--gold);
+
+      font-size:17px;
+      font-weight:800;
+
+      text-shadow:
+      0 0 10px rgba(216,171,60,0.18);
+
+    }
+
+    .currency{
+
+      color:var(--text-muted);
+
+      font-size:12px;
+
+    }
+
+    /* الموبايل */
+    @media(max-width:480px){
+
+      .menu-container{
+
+        border-radius:28px;
+
+        padding:35px 18px;
+
+      }
+
+      .brand-name{
+
+        font-size:28px;
+
+      }
+
+      .category-title{
+
+        font-size:17px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="menu-container">
+
+    <!-- Header -->
+    <div class="brand-header">
+
+      <div class="brand-icon">
+        <i class="fas fa-crown"></i>
+      </div>
+
+      <h1 class="brand-name">
+        القائمة الملكية
+      </h1>
+
+      <p class="brand-subtitle">
+        حلويات فاخرة ومشروبات منعشة
+      </p>
+
+    </div>
+
+    <!-- Cake -->
+    <div class="menu-category">
+
+      <div class="category-trigger"
+        onclick="toggleAccordion(this)">
+
+        <div class="category-info">
+
+          <img
+          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80"
+          class="category-thumbnail"
+          alt="Cake">
+
+          <span class="category-title">
+            Cake
+          </span>
+
+        </div>
+
+        <div class="arrow-icon">
+          <i class="fas fa-chevron-down"></i>
+        </div>
+
+      </div>
+
+      <div class="category-content">
+        <div class="category-content-inner">
+
+          <ul class="items-list">
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  ترليچا
+                </span>
+
+                <span class="item-desc">
+                  كيكة الحليب التركية الغنية
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  1.500
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  قشطوطة
+                </span>
+
+                <span class="item-desc">
+                  حلوى القشطة الفاخرة
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  1.500
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  سبشل
+                </span>
+
+                <span class="item-desc">
+                  لمسة المحل الخاصة
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  1.500
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Drink -->
+    <div class="menu-category">
+
+      <div class="category-trigger"
+        onclick="toggleAccordion(this)">
+
+        <div class="category-info">
+
+          <img
+          src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
+          class="category-thumbnail"
+          alt="Drink">
+
+          <span class="category-title">
+            Drink
+          </span>
+
+        </div>
+
+        <div class="arrow-icon">
+          <i class="fas fa-chevron-down"></i>
+        </div>
+
+      </div>
+
+      <div class="category-content">
+        <div class="category-content-inner">
+
+          <ul class="items-list">
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  ايس كوفي
+                </span>
+
+                <span class="item-desc">
+                  قهوة مثلجة باحترافية
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  1.500
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  ميلك شيك
+                </span>
+
+                <span class="item-desc">
+                  مخفوق غني بالنكهات
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  2.000
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Baklava -->
+    <div class="menu-category">
+
+      <div class="category-trigger"
+        onclick="toggleAccordion(this)">
+
+        <div class="category-info">
+
+          <img
+          src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&w=300&q=80"
+          class="category-thumbnail"
+          alt="Baklava">
+
+          <span class="category-title">
+            Baklava & Knafeh
+          </span>
+
+        </div>
+
+        <div class="arrow-icon">
+          <i class="fas fa-chevron-down"></i>
+        </div>
+
+      </div>
+
+      <div class="category-content">
+        <div class="category-content-inner">
+
+          <ul class="items-list">
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  كنافة
+                </span>
+
+                <span class="item-desc">
+                  كنافة مقرمشة بالفستق
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  2.000
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  كنافة بالجبن
+                </span>
+
+                <span class="item-desc">
+                  جبن غني ومطاطي
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  2.500
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+            <li class="menu-item">
+
+              <div class="item-details">
+
+                <span class="item-name">
+                  بقلاوة باردة
+                </span>
+
+                <span class="item-desc">
+                  بقلاوة بالحليب البارد
+                </span>
+
+              </div>
+
+              <div class="item-price-container">
+
+                <span class="item-price">
+                  3.000
+                </span>
+
+                <span class="currency">
+                  IQD
+                </span>
+
+              </div>
+
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function toggleAccordion(element){
+
+      const category =
+      element.parentElement;
+
+      const allCategories =
+      document.querySelectorAll('.menu-category');
+
+      allCategories.forEach(cat=>{
+
+        if(cat !== category){
+
+          cat.classList.remove('active');
+
+        }
+
+      });
+
+      category.classList.toggle('active');
+
+    }
+
+  </script>
+
+</body>
+
+</html>
